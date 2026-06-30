@@ -1,0 +1,109 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiVaani - Agricultural Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">🌾 KrishiVaani</div>
+            <p class="subtitle">Your AI Agricultural Assistant</p>
+        </header>
+
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <button onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+            <button onclick="setLanguage('en')" class="active">🇬🇧 English</button>
+            <button onclick="setLanguage('gu')">🇮🇳 ગુજરાતી</button>
+            <button onclick="setLanguage('ta')">🇮🇳 தமிழ்</button>
+        </div>
+
+        <!-- Main Features -->
+        <div class="features">
+            <!-- Disease Detection -->
+            <div class="feature-card">
+                <h2>🔬 Disease Detection</h2>
+                <p>Upload a photo of your plant leaf for instant diagnosis</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-prompt">
+                        <span class="icon">📷</span>
+                        <p>Tap to upload or take a photo</p>
+                        <small>Supports: JPG, PNG, JPEG</small>
+                    </div>
+                    <img id="previewImage" style="display:none;">
+                </div>
+                
+                <button id="analyzeBtn" onclick="analyzeDisease()" class="btn-primary" disabled>
+                    Analyze Disease
+                </button>
+                
+                <div id="diseaseResult" class="result-box" style="display:none;">
+                    <div class="result-status" id="diseaseStatus"></div>
+                    <div class="result-detail">
+                        <p><strong>Disease:</strong> <span id="diseaseName"></span></p>
+                        <p><strong>Confidence:</strong> <span id="diseaseConfidence"></span></p>
+                        <p><strong>Treatment:</strong> <span id="diseaseTreatment"></span></p>
+                        <p><strong>Prevention:</strong> <span id="diseasePrevention"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversational AI -->
+            <div class="feature-card">
+                <h2>💬 Agricultural Advisor</h2>
+                <p>Ask any farming-related question</p>
+                
+                <div class="chat-container">
+                    <div id="chatHistory" class="chat-history">
+                        <div class="message bot">
+                            <span class="message-icon">🌾</span>
+                            <div class="message-content">
+                                Namaste! I'm KrishiVaani. Ask me about farming, pests, irrigation, or market prices.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <button onclick="startVoiceInput()" class="btn-voice" id="voiceBtn">
+                            🎤
+                        </button>
+                        <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()" class="btn-send">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather & Market -->
+        <div class="quick-info">
+            <div class="info-card" id="weatherCard">
+                <h3>🌤️ Weather</h3>
+                <div id="weatherContent">
+                    <p>Loading weather...</p>
+                </div>
+            </div>
+            
+            <div class="info-card" id="mandiCard">
+                <h3>🏪 Market Prices</h3>
+                <div id="mandiContent">
+                    <p>Loading market prices...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>KrishiVaani AI - Free & Open Source Agricultural Assistant</p>
+            <small>Powered by Gemini AI & MobileNetV2</small>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
